@@ -52,7 +52,7 @@ ai-revenue-reconciliation-agent/
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/<your-username>/ai-revenue-reconciliation-agent.git
+git clone https://github.com/vrrgithub1/ai-revenue-reconciliation-agent.git
 cd ai-revenue-reconciliation-agent
 ```
 
