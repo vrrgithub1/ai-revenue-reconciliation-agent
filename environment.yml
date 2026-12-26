@@ -1,0 +1,17 @@
+
+name: env-rev-reconcile
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - duckdb
+  - pydantic
+  - python-dotenv
+  - pytest
+  - pip
+  - pip:
+      - openai
+      # - google-genai   # Uncomment if using Gemini instead of OpenAI
+      - streamlit
