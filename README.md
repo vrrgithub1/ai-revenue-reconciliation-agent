@@ -80,6 +80,40 @@ streamlit run app.py
 ```
 Open `http://localhost:8501` in your browser to view the executive summary, KPI metrics, and discrepancy breakdown.
 
+## Streamlit Dashboard Output
+
+The dashboard report is available as [AI-Revenue-Reconciliation-Data-Trust-Dashboard.pdf](./outputs/reports/AI-Revenue-Reconciliation-Data-Trust-Dashboard.pdf).
+
+### Dashboard Preview
+
+![AI Revenue Reconciliation and Data Trust Dashboard](./outputs/reports/dashboard-preview/page-1.png)
+
+**Report Status:** ESCALATE - Material Discrepancy Detected
+
+**KPI Summary**
+
+| Sales Orders Total | Finance Billing Total | Net Variance | Variance % |
+|---:|---:|---:|---:|
+| $150,000.00 | $92,000.00 | $58,000.00 | 38.7% |
+
+**Executive Summary**
+
+The reconciliation identified a substantial variance of $58,000 between sales orders and billed amounts, representing a 38.67% discrepancy. Key issues include duplicate orders causing significant overstatement and missing invoices contributing to understated revenue. Immediate resolution is required to avoid fiscal discrepancies impacting financial reports.
+
+**Recommended Actions**
+
+1. Implement stricter validation checks to prevent order duplication in the sales system.
+2. Reinforce alignment of order entry and billing cycles to ensure all sales are invoiced promptly.
+3. Investigate and resolve amount mismatches with the finance department to ensure accurate billing.
+
+**Discrepancy Breakdown**
+
+| Category | Affected Records | Dollar Impact | Likely Business Cause |
+|---|---:|---:|---|
+| Duplicate Order | 1 | $40,000 | Data entry error or non-deduplication of sales orders |
+| Missing Invoice | 1 | $15,000 | Incomplete revenue to billing cycle alignment |
+| Amount Mismatch | 1 | $3,000 | Discounts, returns, or manual adjustments not reflected in both systems |
+
 ---
 
 ## Tech Stack
