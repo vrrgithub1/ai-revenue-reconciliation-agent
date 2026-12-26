@@ -14,6 +14,41 @@ To keep financial reporting accurate and auditable, this project enforces a stri
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph Data ["1. Data Layer (DuckDB)"]
+        O[(Sales Orders)]
+        B[(Billing Ledger)]
+    end
+
+    subgraph Det ["2. Deterministic Layer (Python + SQL)"]
+        SQL["SQL Reconciliation Checks<br/>(Totals, Dupes, Missing, Mismatches)"]
+        GOV["Governance Rule Engine<br/>(determine_report_status)"]
+    end
+
+    subgraph AI ["3. AI Agent Layer (OpenAI + Pydantic)"]
+        LLM["GPT-4o Synthesis<br/>(Causes, Summary, Actions)"]
+        VAL["Pydantic Schema<br/>(ReconciliationReport)"]
+    end
+
+    subgraph Out ["4. Delivery Layer"]
+        JSON[("reconciliation_report.json")]
+        UI["Streamlit Dashboard<br/>(app.py)"]
+    end
+
+    O --> SQL
+    B --> SQL
+    SQL --> GOV
+    GOV -- "Verified Findings +<br/>Locked Status" --> LLM
+    LLM --> VAL
+    VAL --> JSON
+    JSON --> UI
+```
+
+---
+
 ## Key Features
 - **Automated Reconciliation Checks:** Detects duplicate orders, missing invoices, and billing amount mismatches using `DuckDB`.
 - **Deterministic Governance Rules:** Enforces consistent `APPROVED`, `HOLD_FOR_REVIEW`, or `ESCALATE` thresholds in Python.
